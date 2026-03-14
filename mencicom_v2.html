@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MENCICOM – Learn, Play, Explore</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   THEME VARIABLES
+═══════════════════════════════════════════ */
+:root {
+  --t: .25s ease;
+}
+[data-theme="dark"] {
+  --bg: #0d0b1e;
+  --bg2: #12102a;
+  --surface: #1c1935;
+  --surface2: #261f45;
+  --surface3: #2f2855;
+  --border: rgba(255,255,255,.09);
+  --text: #f4f1ff;
+  --text2: #a59ec8;
+  --text3: #7068a0;
+  --shadow: 0 12px 40px rgba(0,0,0,.5);
+  --glow: rgba(100,90,255,.3);
+  --card-hover: rgba(255,255,255,.04);
+}
+[data-theme="light"] {
+  --bg: #f0eeff;
+  --bg2: #e8e4ff;
+  --surface: #ffffff;
+  --surface2: #f5f2ff;
+  --surface3: #ede8ff;
+  --border: rgba(100,80,200,.12);
+  --text: #1a1540;
+  --text2: #5a4e88;
+  --text3: #9585c0;
+  --shadow: 0 12px 40px rgba(80,60,180,.15);
+  --glow: rgba(100,90,255,.15);
+  --card-hover: rgba(100,80,200,.04);
+}
+:root {
+  --accent: #7c5cff;
+  --accent2: #ff6b9d;
+  --accent3: #00e5a0;
+  --accent4: #ffd166;
+  --accent5: #4ecdc4;
+  --r: 20px;
+  --r-sm: 12px;
+}
+
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background var(--t),color var(--t);}
+.hidden{display:none!important;}
+button{cursor:pointer;}
+
+/* ═══════════════════════════════════════════
+   ANIMATED BACKGROUND
+═══════════════════════════════════════════ */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:orbFloat linear infinite;}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(124,92,255,.2),transparent 70%);top:-100px;left:-100px;animation-duration:20s;}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,157,.15),transparent 70%);bottom:-100px;right:-100px;animation-duration:25s;animation-delay:-8s;}
+.orb3{width:300px;height:300px;background:radial-gradient(circle,rgba(0,229,160,.12),transparent 70%);top:50%;left:50%;animation-duration:18s;animation-delay:-4s;}
+@keyframes orbFloat{0%{transform:translate(0,0) rotate(0deg);}33%{transform:translate(40px,-30px) rotate(120deg);}66%{transform:translate(-20px,40px) rotate(240deg);}100%{transform:translate(0,0) rotate(360deg);}}
+[data-theme="light"] .orb1{background:radial-gradient(circle,rgba(124,92,255,.12),transparent 70%);}
+[data-theme="light"] .orb2{background:radial-gradient(circle,rgba(255,107,157,.1),transparent 70%);}
+[data-theme="light"] .orb3{background:radial-gradient(circle,rgba(0,229,160,.08),transparent 70%);}
+
+/* ═══════════════════════════════════════════
+   SCREENS
+═══════════════════════════════════════════ */
+.screen{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;}
+
+/* ═══════════════════════════════════════════
+   THEME TOGGLE
+═══════════════════════════════════════════ */
+#theme-toggle{position:fixed;top:18px;right:18px;z-index:1000;background:var(--surface);border:2px solid var(--border);border-radius:50px;padding:8px 14px;font-size:1.1rem;display:flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;color:var(--text2);transition:all var(--t);box-shadow:var(--shadow);}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ═══════════════════════════════════════════
+   LANDING
+═══════════════════════════════════════════ */
+#screen-landing{gap:0;}
+.landing-hero{text-align:center;margin-bottom:40px;}
+.logo-mark{font-size:4rem;display:block;animation:logoBounce 2s ease-in-out infinite;filter:drop-shadow(0 8px 24px rgba(124,92,255,.5));}
+@keyframes logoBounce{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-12px) rotate(3deg);}}
+.logo-name{font-family:'Fredoka One',cursive;font-size:clamp(3.5rem,12vw,6.5rem);background:linear-gradient(135deg,#7c5cff,#ff6b9d,#ffd166);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;display:block;animation:fadeSlideUp .8s .2s both;}
+.logo-tagline{font-size:1rem;color:var(--text2);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-top:6px;animation:fadeSlideUp .8s .4s both;}
+@keyframes fadeSlideUp{0%{transform:translateY(20px);opacity:0;}100%{transform:translateY(0);opacity:1;}}
+
+.role-cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;animation:fadeSlideUp .8s .6s both;}
+.role-card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:36px 44px;text-align:center;transition:all .3s cubic-bezier(.175,.885,.32,1.275);min-width:210px;position:relative;overflow:hidden;}
+.role-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;border-radius:22px;}
+.role-card.teacher-card::before{background:radial-gradient(circle at 50% 120%,rgba(255,209,102,.15),transparent 60%);}
+.role-card.student-card::before{background:radial-gradient(circle at 50% 120%,rgba(78,205,196,.15),transparent 60%);}
+.role-card:hover{transform:translateY(-12px) scale(1.03);box-shadow:0 24px 60px rgba(0,0,0,.3);}
+.role-card:hover::before{opacity:1;}
+.role-icon{font-size:4rem;margin-bottom:14px;display:block;filter:drop-shadow(0 6px 16px rgba(0,0,0,.3));}
+.role-card h3{font-family:'Fredoka One',cursive;font-size:1.7rem;margin-bottom:6px;}
+.role-card.teacher-card h3{color:var(--accent4);}
+.role-card.student-card h3{color:var(--accent5);}
+.role-card p{font-size:.88rem;color:var(--text2);line-height:1.5;}
+.role-pill{display:inline-block;margin-top:14px;padding:6px 18px;border-radius:50px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;}
+.teacher-card .role-pill{background:rgba(255,209,102,.15);color:var(--accent4);}
+.student-card .role-pill{background:rgba(78,205,196,.15);color:var(--accent5);}
+
+/* ═══════════════════════════════════════════
+   AUTH PANELS
+═══════════════════════════════════════════ */
+.auth-wrap{width:100%;max-width:460px;animation:fadeSlideUp .5s both;}
+.auth-panel{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:36px;box-shadow:var(--shadow);}
+.auth-panel h2{font-family:'Fredoka One',cursive;font-size:2rem;margin-bottom:4px;}
+.auth-panel .sub{color:var(--text2);font-size:.9rem;margin-bottom:24px;}
+.lbl{display:block;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3);margin-bottom:6px;margin-top:16px;}
+.inp{width:100%;background:var(--surface2);border:2px solid var(--border);border-radius:var(--r-sm);padding:13px 16px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:600;outline:none;transition:all var(--t);}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(124,92,255,.15);}
+[data-theme="light"] .inp{background:var(--surface2);}
+.btn{border:none;font-family:'Fredoka One',cursive;letter-spacing:.5px;border-radius:var(--r-sm);padding:13px 20px;font-size:1.05rem;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.btn:active{transform:translateY(0);}
+.btn-primary{background:linear-gradient(135deg,#7c5cff,#9d7fff);color:#fff;}
+.btn-google{background:var(--surface2);color:var(--text);border:2px solid var(--border);margin-top:10px;}
+.btn-google:hover{border-color:#4285f4;background:rgba(66,133,244,.08);}
+.btn-success{background:linear-gradient(135deg,#00e5a0,#00b8d4);color:#fff;}
+.btn-warn{background:linear-gradient(135deg,#ffd166,#ff9a44);color:#1a1540;}
+.btn-ghost{background:var(--surface2);color:var(--text);border:2px solid var(--border);}
+.btn-sm{width:auto;padding:8px 18px;font-size:.88rem;}
+.btn-xs{width:auto;padding:6px 12px;font-size:.8rem;}
+.mt{margin-top:12px;}
+.mt2{margin-top:20px;}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--text3);font-size:.82rem;font-weight:700;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.back-btn{position:fixed;top:18px;left:18px;z-index:999;background:var(--surface);border:2px solid var(--border);border-radius:50px;padding:9px 18px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;color:var(--text2);transition:all var(--t);}
+.back-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ═══════════════════════════════════════════
+   AVATAR CUSTOMIZATION
+═══════════════════════════════════════════ */
+#screen-avatar{background:none;}
+.avatar-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;width:100%;max-width:860px;animation:fadeSlideUp .5s both;}
+@media(max-width:700px){.avatar-wrap{grid-template-columns:1fr;}}
+.avatar-preview-box{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;align-items:center;gap:16px;position:sticky;top:20px;}
+.avatar-stage{width:180px;height:200px;position:relative;display:flex;align-items:flex-end;justify-content:center;}
+.av-body{font-size:5rem;line-height:1;filter:drop-shadow(0 8px 20px rgba(0,0,0,.3));animation:avIdle 2.5s ease-in-out infinite;}
+@keyframes avIdle{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-10px) rotate(1deg);}}
+.av-hat{font-size:2.6rem;position:absolute;top:0;left:50%;transform:translateX(-50%);filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));}
+.av-acc{font-size:1.8rem;position:absolute;bottom:30px;right:10px;animation:accBob 2s ease-in-out infinite;}
+@keyframes accBob{0%,100%{transform:rotate(-10deg);}50%{transform:rotate(10deg);}}
+.av-name-tag{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:6px 20px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.1rem;margin-top:6px;}
+.av-gender-toggle{display:flex;gap:8px;}
+.gender-btn{padding:8px 18px;border-radius:50px;border:2px solid var(--border);background:transparent;color:var(--text2);font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;transition:all var(--t);}
+.gender-btn.active{border-color:var(--accent2);background:rgba(255,107,157,.15);color:var(--accent2);}
+
+.avatar-shop{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:20px;max-height:75vh;overflow-y:auto;}
+.shop-section{margin-bottom:20px;}
+.shop-title{font-family:'Fredoka One',cursive;font-size:1rem;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.shop-grid{display:flex;gap:8px;flex-wrap:wrap;}
+.shop-item{width:52px;height:52px;background:var(--surface2);border:2px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;transition:all .2s;}
+.shop-item:hover{transform:scale(1.15);border-color:var(--accent);}
+.shop-item.active{border-color:var(--accent);background:rgba(124,92,255,.2);box-shadow:0 0 0 2px rgba(124,92,255,.3);}
+.shop-item.none-item{font-size:.8rem;font-family:'Nunito',sans-serif;font-weight:800;color:var(--text3);}
+
+/* ═══════════════════════════════════════════
+   DASHBOARD LAYOUT
+═══════════════════════════════════════════ */
+.dash{min-height:100vh;background:transparent;position:relative;z-index:1;}
+.dash-header{background:var(--surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;transition:background var(--t);}
+.dash-logo{font-family:'Fredoka One',cursive;font-size:1.6rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.dash-nav{display:flex;gap:4px;}
+.nav-btn{padding:8px 16px;border-radius:50px;border:none;background:transparent;color:var(--text2);font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;transition:all var(--t);display:flex;align-items:center;gap:5px;}
+.nav-btn.active,.nav-btn:hover{background:var(--surface2);color:var(--text);}
+.nav-btn.active{color:var(--accent);}
+.dash-body{padding:24px;max-width:1100px;margin:0 auto;}
+.sec-title{font-family:'Fredoka One',cursive;font-size:1.7rem;margin-bottom:18px;display:flex;align-items:center;gap:10px;color:var(--text);}
+
+/* ═══════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════ */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:20px;transition:all .25s;position:relative;overflow:hidden;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(124,92,255,.3);}
+.card::after{content:'';position:absolute;inset:0;background:var(--card-hover);opacity:0;transition:opacity var(--t);}
+.card:hover::after{opacity:1;}
+.card-badge{position:absolute;top:14px;right:14px;padding:4px 11px;border-radius:50px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;}
+.b-quiz{background:rgba(124,92,255,.2);color:#a585ff;}
+.b-activity{background:rgba(0,229,160,.2);color:#00e5a0;}
+.b-comic{background:rgba(255,107,157,.2);color:#ff6b9d;}
+.card h4{font-family:'Fredoka One',cursive;font-size:1.15rem;margin-bottom:5px;padding-right:80px;color:var(--text);}
+.card p{font-size:.83rem;color:var(--text2);}
+.tag{padding:4px 10px;border-radius:6px;font-size:.76rem;font-weight:700;background:var(--surface2);color:var(--text2);}
+
+/* ═══════════════════════════════════════════
+   STAT CHIPS
+═══════════════════════════════════════════ */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:26px;}
+.stat-chip{background:var(--surface);border:2px solid var(--border);border-radius:var(--r-sm);padding:16px;text-align:center;transition:all var(--t);}
+.stat-chip:hover{border-color:var(--accent);transform:translateY(-2px);}
+.stat-val{font-family:'Fredoka One',cursive;font-size:2rem;display:block;margin-bottom:2px;}
+.stat-key{font-size:.75rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+
+/* ═══════════════════════════════════════════
+   ROOM MONITOR + LIVE CHAT
+═══════════════════════════════════════════ */
+.room-layout{display:grid;grid-template-columns:1fr 320px;gap:18px;}
+@media(max-width:900px){.room-layout{grid-template-columns:1fr;}}
+.room-code-box{background:var(--surface2);border-radius:var(--r);padding:20px;text-align:center;margin-bottom:18px;border:2px solid var(--border);position:relative;overflow:hidden;}
+.room-code-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,92,255,.08),rgba(255,107,157,.08));pointer-events:none;}
+.code-big{font-family:'Fredoka One',cursive;font-size:3.2rem;letter-spacing:8px;background:linear-gradient(135deg,var(--accent4),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.students-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;}
+.s-chip{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;transition:all var(--t);}
+.s-chip.online{border-color:var(--accent3);background:rgba(0,229,160,.05);}
+.s-chip .s-emo{font-size:2.2rem;margin-bottom:4px;display:block;}
+.s-chip .s-nm{font-size:.8rem;font-weight:800;margin-bottom:2px;}
+.s-chip .s-prog{font-size:.72rem;color:var(--text2);}
+.prog-bar{height:5px;background:var(--surface2);border-radius:3px;margin-top:5px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent3),var(--accent));border-radius:3px;transition:width .6s ease;}
+
+/* LIVE CHAT */
+.live-chat{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);display:flex;flex-direction:column;height:500px;}
+.chat-header{padding:14px 16px;border-bottom:1px solid var(--border);font-family:'Fredoka One',cursive;font-size:1.1rem;display:flex;align-items:center;gap:8px;}
+.chat-live-dot{width:8px;height:8px;background:#00e5a0;border-radius:50%;animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.4);opacity:.6;}}
+.chat-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;}
+.chat-msg{display:flex;align-items:flex-start;gap:8px;animation:msgPop .3s cubic-bezier(.175,.885,.32,1.275);}
+@keyframes msgPop{0%{transform:scale(0.8) translateY(10px);opacity:0;}100%{transform:scale(1) translateY(0);opacity:1;}}
+.chat-av{font-size:1.5rem;flex-shrink:0;}
+.chat-bubble{background:var(--surface2);border-radius:12px 12px 12px 3px;padding:8px 12px;font-size:.85rem;max-width:80%;}
+.chat-name{font-size:.72rem;font-weight:800;color:var(--accent);margin-bottom:2px;}
+.chat-emoji-bar{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.em-btn{font-size:1.4rem;padding:5px 8px;border-radius:10px;border:none;background:transparent;transition:all .2s;cursor:pointer;}
+.em-btn:hover{transform:scale(1.3);background:var(--surface2);}
+.chat-input-row{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px;}
+.chat-inp{flex:1;background:var(--surface2);border:2px solid var(--border);border-radius:50px;padding:8px 14px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.85rem;outline:none;}
+.chat-inp:focus{border-color:var(--accent);}
+.send-btn{background:var(--accent);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* FLOATING EMOJI */
+.float-emoji{position:fixed;font-size:2.5rem;pointer-events:none;z-index:9999;animation:floatEmoji 2.5s ease forwards;}
+@keyframes floatEmoji{0%{transform:translateY(0) scale(0);opacity:0;}15%{transform:translateY(-20px) scale(1.2);opacity:1;}80%{opacity:1;}100%{transform:translateY(-120px) scale(.8);opacity:0;}}
+
+/* ═══════════════════════════════════════════
+   QUESTION BUILDER
+═══════════════════════════════════════════ */
+.qtype-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.qtab{padding:9px 16px;border-radius:50px;border:2px solid var(--border);background:transparent;color:var(--text2);font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;transition:all var(--t);}
+.qtab.active{border-color:var(--accent);background:rgba(124,92,255,.15);color:var(--accent);}
+.q-card{background:var(--surface2);border:2px solid var(--border);border-radius:var(--r-sm);padding:18px;margin-bottom:14px;position:relative;}
+.q-num-badge{position:absolute;top:-10px;left:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:3px 12px;border-radius:50px;font-size:.75rem;font-weight:800;}
+.opt-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.opt-row .inp{flex:1;}
+.correct-btn{padding:8px 12px;border-radius:8px;border:2px solid var(--border);background:transparent;color:var(--text2);font-size:.78rem;font-weight:800;white-space:nowrap;transition:all var(--t);}
+.correct-btn.on{border-color:var(--accent3);background:rgba(0,229,160,.12);color:var(--accent3);}
+.time-row{display:flex;align-items:center;gap:10px;margin-top:10px;}
+.time-row label{font-size:.8rem;font-weight:700;color:var(--text2);}
+.time-select{background:var(--surface);border:2px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.85rem;outline:none;}
+.upload-zone{border:2px dashed var(--border);border-radius:var(--r-sm);padding:28px;text-align:center;cursor:pointer;transition:all var(--t);}
+.upload-zone:hover{border-color:var(--accent);background:rgba(124,92,255,.04);}
+.upload-zone .u-icon{font-size:2.4rem;margin-bottom:8px;}
+.upload-zone p{color:var(--text2);font-size:.88rem;}
+
+/* ═══════════════════════════════════════════
+   QUIZ PLAYER
+═══════════════════════════════════════════ */
+#screen-quiz-play{background:var(--bg);z-index:5;}
+.quiz-header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;}
+.quiz-title{font-family:'Fredoka One',cursive;font-size:1.2rem;}
+.q-sub{font-size:.8rem;color:var(--text2);}
+.timer-badge{background:linear-gradient(135deg,var(--accent4),var(--accent2));color:#fff;padding:6px 16px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.1rem;min-width:70px;text-align:center;}
+.timer-badge.urgent{animation:timerUrgent .5s ease-in-out infinite alternate;background:linear-gradient(135deg,#ff4444,#ff6b6b);}
+@keyframes timerUrgent{0%{transform:scale(1);}100%{transform:scale(1.08);}}
+.quiz-prog-wrap{height:6px;background:var(--surface2);}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s ease;}
+.quiz-body{padding:28px;max-width:720px;margin:0 auto;}
+.q-card-play{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:28px;animation:fadeSlideUp .35s both;}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:6px;color:var(--text);line-height:1.4;}
+.q-type-hint{font-size:.8rem;color:var(--text3);margin-bottom:18px;}
+.ans-opts{display:flex;flex-direction:column;gap:10px;}
+.ans-opt{background:var(--surface2);border:2px solid var(--border);border-radius:var(--r-sm);padding:14px 18px;cursor:pointer;transition:all .2s;font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:12px;user-select:none;}
+.ans-opt:hover{border-color:var(--accent);background:rgba(124,92,255,.1);}
+.ans-opt.sel{border-color:var(--accent);background:rgba(124,92,255,.15);}
+.ans-opt.correct{border-color:var(--accent3)!important;background:rgba(0,229,160,.12)!important;animation:correctBounce .4s ease;}
+.ans-opt.wrong{border-color:#ff4444!important;background:rgba(255,68,68,.1)!important;animation:wrongShake .4s ease;}
+@keyframes correctBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.02);}}
+@keyframes wrongShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.opt-letter{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;flex-shrink:0;}
+.fill-inp{width:100%;background:var(--surface2);border:2px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;color:var(--text);font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;outline:none;transition:all var(--t);}
+.fill-inp:focus{border-color:var(--accent);}
+.fill-inp.correct-fill{border-color:var(--accent3)!important;}
+.fill-inp.wrong-fill{border-color:#ff4444!important;}
+.result-fb{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;font-size:.85rem;font-weight:800;margin-top:12px;animation:msgPop .3s both;}
+.fb-ok{background:rgba(0,229,160,.15);color:var(--accent3);}
+.fb-bad{background:rgba(255,68,68,.12);color:#ff6b6b;}
+.correct-hint{margin-top:8px;font-size:.82rem;color:var(--accent4);font-weight:700;}
+
+/* NO-LEAVE OVERLAY */
+.no-leave-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;}
+.no-leave-overlay h2{font-family:'Fredoka One',cursive;font-size:2.5rem;color:var(--accent2);margin-bottom:12px;}
+.no-leave-overlay p{color:var(--text2);max-width:400px;margin-bottom:24px;}
+
+/* ═══════════════════════════════════════════
+   SCORE
+═══════════════════════════════════════════ */
+.score-wrap{width:100%;max-width:580px;text-align:center;animation:fadeSlideUp .5s both;}
+.score-hero{font-family:'Fredoka One',cursive;font-size:2.2rem;margin-bottom:20px;}
+.score-circle{width:170px;height:170px;border-radius:50%;margin:0 auto 20px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-ring{position:absolute;inset:0;border-radius:50%;}
+.score-inner{position:absolute;inset:12px;background:var(--surface);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-num{font-family:'Fredoka One',cursive;font-size:2.8rem;color:var(--accent3);}
+.score-lbl{font-size:.75rem;color:var(--text2);}
+.breakdown-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:18px;text-align:left;margin:0 auto 20px;}
+.b-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:.87rem;}
+.b-row:last-child{border-bottom:none;}
+.dot-ok{width:9px;height:9px;border-radius:50%;background:var(--accent3);display:inline-block;margin-right:8px;}
+.dot-bad{width:9px;height:9px;border-radius:50%;background:#ff4444;display:inline-block;margin-right:8px;}
+
+/* ═══════════════════════════════════════════
+   STUDENT ROOM (WAITING / LIVE)
+═══════════════════════════════════════════ */
+.stu-room-layout{display:grid;grid-template-columns:1fr 280px;gap:18px;padding:24px;max-width:1100px;margin:0 auto;}
+@media(max-width:800px){.stu-room-layout{grid-template-columns:1fr;}}
+.room-students-panel{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:18px;}
+.stu-hero-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.my-av-big{font-size:3.5rem;animation:avIdle 2.5s ease-in-out infinite;filter:drop-shadow(0 8px 20px rgba(0,0,0,.3));}
+.stu-info h2{font-family:'Fredoka One',cursive;font-size:1.6rem;}
+.stu-info p{font-size:.85rem;color:var(--text2);}
+.waiting-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,209,102,.15);color:var(--accent4);padding:6px 16px;border-radius:50px;font-size:.82rem;font-weight:800;margin-top:8px;}
+.waiting-dot{width:8px;height:8px;background:var(--accent4);border-radius:50%;animation:pulse 1.2s ease-in-out infinite;}
+
+/* ═══════════════════════════════════════════
+   COMICS
+═══════════════════════════════════════════ */
+.comic-reader{min-height:100vh;background:var(--bg);display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;}
+.comic-bar{width:100%;background:var(--surface);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;}
+.comic-t{font-family:'Fredoka One',cursive;font-size:1.2rem;}
+.comic-stage{flex:1;display:flex;align-items:center;justify-content:center;width:100%;max-width:860px;padding:28px 20px;position:relative;}
+.comic-page{background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.5);overflow:hidden;width:100%;max-width:560px;aspect-ratio:3/4;cursor:pointer;}
+.comic-page.pg-out{animation:pgOut .45s ease forwards;}
+.comic-page.pg-in{animation:pgIn .45s ease forwards;}
+@keyframes pgOut{0%{transform:perspective(1400px) rotateY(0);opacity:1;}100%{transform:perspective(1400px) rotateY(-85deg);opacity:0;}}
+@keyframes pgIn{0%{transform:perspective(1400px) rotateY(85deg);opacity:0;}100%{transform:perspective(1400px) rotateY(0);opacity:1;}}
+.page-scene{display:flex;flex-direction:column;width:100%;height:100%;}
+.scene-top{flex:1;position:relative;overflow:hidden;}
+.scene-btm{padding:14px 16px;border-top:3px solid #222;}
+.speech-bub{background:#fff;border:3px solid #222;border-radius:16px;padding:10px 14px;font-family:'Baloo 2',cursive;font-size:.95rem;color:#222;position:absolute;top:14px;max-width:58%;line-height:1.3;box-shadow:3px 3px 0 #222;z-index:5;animation:speechPop .4s cubic-bezier(.175,.885,.32,1.275);}
+.speech-bub.right{right:8px;}
+.speech-bub.left{left:8px;}
+.speech-bub::after{content:'';position:absolute;bottom:-14px;border:7px solid transparent;}
+.speech-bub.left::after{border-top:10px solid #222;left:18px;}
+.speech-bub.right::after{border-top:10px solid #222;right:18px;}
+.speech-bub.left::before{content:'';position:absolute;bottom:-10px;left:20px;border:6px solid transparent;border-top:9px solid #fff;z-index:1;}
+.speech-bub.right::before{content:'';position:absolute;bottom:-10px;right:20px;border:6px solid transparent;border-top:9px solid #fff;z-index:1;}
+@keyframes speechPop{0%{transform:scale(0);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.comic-char{position:absolute;bottom:0;font-size:5rem;filter:drop-shadow(0 6px 16px rgba(0,0,0,.2));animation:charIdle 3s ease-in-out infinite;}
+@keyframes charIdle{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.comic-nav{display:flex;align-items:center;gap:16px;margin-top:8px;}
+.c-nav-btn{background:var(--surface);border:2px solid var(--border);color:var(--text);padding:10px 22px;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;transition:all .2s;}
+.c-nav-btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff;}
+.c-nav-btn:disabled{opacity:.3;}
+.pg-dots{display:flex;gap:7px;}
+.pg-dot{width:8px;height:8px;border-radius:50%;background:var(--surface2);cursor:pointer;transition:all .2s;}
+.pg-dot.active{background:var(--accent);width:22px;border-radius:4px;}
+
+/* ═══════════════════════════════════════════
+   REPORTS
+═══════════════════════════════════════════ */
+.report-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.rep-tab{padding:9px 18px;border-radius:50px;border:2px solid var(--border);background:transparent;color:var(--text2);font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;transition:all var(--t);}
+.rep-tab.active{border-color:var(--accent);background:rgba(124,92,255,.12);color:var(--accent);}
+.report-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px;}
+.rep-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.rep-title{font-family:'Fredoka One',cursive;font-size:1.1rem;}
+.rep-meta{font-size:.8rem;color:var(--text2);}
+.rep-bar-wrap{margin-bottom:8px;}
+.rep-bar-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text2);margin-bottom:4px;}
+.rep-bar{height:10px;background:var(--surface2);border-radius:5px;overflow:hidden;}
+.rep-bar-fill{height:100%;border-radius:5px;transition:width 1s ease;}
+.rep-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.rep-table th{padding:10px;text-align:left;border-bottom:2px solid var(--border);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);}
+.rep-table td{padding:10px;border-bottom:1px solid var(--border);color:var(--text);}
+.rep-table tr:last-child td{border-bottom:none;}
+.score-pill{display:inline-flex;padding:3px 10px;border-radius:50px;font-size:.78rem;font-weight:800;}
+.sp-high{background:rgba(0,229,160,.15);color:var(--accent3);}
+.sp-mid{background:rgba(255,209,102,.15);color:var(--accent4);}
+.sp-low{background:rgba(255,107,107,.15);color:#ff6b9d;}
+
+/* ═══════════════════════════════════════════
+   STUDENT DASH
+═══════════════════════════════════════════ */
+.stu-hero-wrap{padding:28px 28px 0;display:flex;align-items:center;gap:20px;}
+.stu-av-big{font-size:4rem;animation:avIdle 2.5s ease-in-out infinite;filter:drop-shadow(0 8px 24px rgba(0,0,0,.3));}
+.stu-greet h2{font-family:'Fredoka One',cursive;font-size:1.8rem;}
+.stu-greet p{font-size:.88rem;color:var(--text2);}
+.activity-list{display:flex;flex-direction:column;gap:10px;}
+.act-item{background:var(--surface);border:2px solid var(--border);border-radius:var(--r-sm);padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s;}
+.act-item:hover{border-color:rgba(124,92,255,.4);transform:translateX(4px);}
+.act-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.act-info{flex:1;}
+.act-info h5{font-weight:800;font-size:.92rem;margin-bottom:2px;}
+.act-info p{font-size:.78rem;color:var(--text2);}
+
+/* ═══════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease;}
+@keyframes fadeIn{0%{opacity:0;}100%{opacity:1;}}
+.modal{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:26px;width:100%;max-width:560px;max-height:85vh;overflow-y:auto;box-shadow:var(--shadow);animation:fadeSlideUp .3s both;}
+.modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.modal-hdr h3{font-family:'Fredoka One',cursive;font-size:1.4rem;}
+.modal-close{background:var(--surface2);border:none;color:var(--text);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:background var(--t);}
+.modal-close:hover{background:var(--surface3);}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+#toast-wrap{position:fixed;bottom:20px;right:20px;z-index:9000;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:12px 16px;font-size:.87rem;font-weight:700;pointer-events:all;animation:toastIn .3s both;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;}
+@keyframes toastIn{0%{transform:translateX(120%);opacity:0;}100%{transform:translateX(0);opacity:1;}}
+.toast-ok{border-left:4px solid var(--accent3);}
+.toast-warn{border-left:4px solid var(--accent4);}
+.toast-info{border-left:4px solid var(--accent);}
+
+/* CLASSES */
+.class-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px;transition:all var(--t);}
+.class-card:hover{border-color:rgba(124,92,255,.3);}
+.gc-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:2px solid rgba(66,133,244,.3);background:rgba(66,133,244,.08);color:#4d8ffa;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;cursor:pointer;transition:all .2s;}
+.gc-btn:hover{background:rgba(66,133,244,.18);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px;}
+
+@media(max-width:600px){.dash-nav{display:none;}.role-cards{flex-direction:column;}.avatar-wrap{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<canvas id="bg-canvas"></canvas>
+
+<div id="toast-wrap"></div>
+
+<!-- THEME TOGGLE -->
+<button id="theme-toggle" onclick="toggleTheme()">
+  <span id="theme-icon">🌙</span> <span id="theme-label">Dark</span>
+</button>
+
+<!-- ════════════════ LANDING ════════════════ -->
+<div id="screen-landing" class="screen">
+  <div class="landing-hero">
+    <span class="logo-mark">✏️</span>
+    <span class="logo-name">MENCICOM</span>
+    <div class="logo-tagline">Comics · Quizzes · Activities</div>
+  </div>
+  <div class="role-cards">
+    <div class="role-card teacher-card" onclick="showScreen('screen-teacher-login')">
+      <span class="role-icon">👩‍🏫</span>
+      <h3>Teacher</h3>
+      <p>Create quizzes, activities, comics & manage your classes</p>
+      <span class="role-pill">Create & Manage</span>
+    </div>
+    <div class="role-card student-card" onclick="showScreen('screen-student-login')">
+      <span class="role-icon">🎒</span>
+      <h3>Student</h3>
+      <p>Join a room, build your character, and start learning</p>
+      <span class="role-pill">Join & Explore</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ TEACHER LOGIN ════════════════ -->
+<div id="screen-teacher-login" class="screen hidden">
+  <button class="back-btn" onclick="showScreen('screen-landing')">← Back</button>
+  <div class="auth-wrap">
+    <div class="auth-panel">
+      <h2>👩‍🏫 Teacher Login</h2>
+      <p class="sub">Access your dashboard to manage classes & content</p>
+      <label class="lbl">Full Name</label>
+      <input class="inp" id="t-name" placeholder="e.g. Ms. Garcia" type="text">
+      <label class="lbl">Email</label>
+      <input class="inp" id="t-email" placeholder="teacher@school.com" type="email">
+      <label class="lbl">Password</label>
+      <input class="inp" id="t-pass" placeholder="••••••••" type="password">
+      <button class="btn btn-primary mt2" onclick="teacherLogin()">Enter Dashboard →</button>
+      <div class="divider">or continue with</div>
+      <button class="btn btn-google" onclick="googleLogin('teacher')">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
+        Sign in with Google
+      </button>
+      <div class="divider">or</div>
+      <button class="btn btn-ghost" onclick="teacherLogin()">🚀 Demo Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ STUDENT LOGIN ════════════════ -->
+<div id="screen-student-login" class="screen hidden">
+  <button class="back-btn" onclick="showScreen('screen-landing')">← Back</button>
+  <div class="auth-wrap">
+    <div class="auth-panel">
+      <h2>🎒 Join a Room</h2>
+      <p class="sub">Enter the code your teacher shared with you</p>
+      <label class="lbl">Your Name</label>
+      <input class="inp" id="s-name" placeholder="e.g. Alex" type="text">
+      <label class="lbl">Room Code</label>
+      <input class="inp" id="s-code" placeholder="MCM-XXXX" type="text" style="text-align:center;font-family:'Fredoka One',cursive;font-size:1.6rem;letter-spacing:5px;">
+      <button class="btn btn-success mt2" onclick="studentJoin()">Join Room →</button>
+      <div class="divider">or continue with</div>
+      <button class="btn btn-google" onclick="googleLogin('student')">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
+        Sign in with Google
+      </button>
+      <div class="divider">or</div>
+      <button class="btn btn-ghost" onclick="studentJoin()">🚀 Demo Join</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ AVATAR CUSTOMIZATION ════════════════ -->
+<div id="screen-avatar" class="screen hidden" style="padding-top:80px;padding-bottom:40px;align-items:flex-start;">
+  <button class="back-btn" onclick="showScreen('screen-student-login')">← Back</button>
+  <div style="text-align:center;margin-bottom:20px;width:100%;max-width:860px;">
+    <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--text);">🎨 Avatar Customization</div>
+    <p style="color:var(--text2);font-size:.9rem;margin-top:4px;">Design your character — your teacher and classmates will see this!</p>
+  </div>
+  <div class="avatar-wrap">
+    <!-- PREVIEW -->
+    <div class="avatar-preview-box">
+      <div class="avatar-stage">
+        <span class="av-hat" id="av-hat">🎩</span>
+        <span class="av-body" id="av-body">🐱</span>
+        <span class="av-acc" id="av-acc">⚔️</span>
+      </div>
+      <div class="av-name-tag" id="av-nametag">Alex</div>
+      <div class="av-gender-toggle">
+        <button class="gender-btn active" id="gbtn-m" onclick="setGender('male',this)">♂ Male</button>
+        <button class="gender-btn" id="gbtn-f" onclick="setGender('female',this)">♀ Female</button>
+        <button class="gender-btn" id="gbtn-x" onclick="setGender('other',this)">✦ Other</button>
+      </div>
+      <button class="btn btn-success mt" style="width:100%;" onclick="confirmAvatar()">✓ Save & Enter Room</button>
+    </div>
+    <!-- SHOP -->
+    <div class="avatar-shop">
+      <div class="shop-section">
+        <div class="shop-title">🐾 Character Body</div>
+        <div class="shop-grid" id="shop-body"></div>
+      </div>
+      <div class="shop-section">
+        <div class="shop-title">🎩 Hats & Hair</div>
+        <div class="shop-grid" id="shop-hat"></div>
+      </div>
+      <div class="shop-section">
+        <div class="shop-title">👗 Outfits</div>
+        <div class="shop-grid" id="shop-outfit"></div>
+      </div>
+      <div class="shop-section">
+        <div class="shop-title">⚔️ Accessories</div>
+        <div class="shop-grid" id="shop-acc"></div>
+      </div>
+      <div class="shop-section">
+        <div class="shop-title">🎨 Background Color</div>
+        <div class="shop-grid" id="shop-bg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ TEACHER AVATAR ════════════════ -->
+<div id="screen-teacher-avatar" class="screen hidden" style="padding-top:80px;padding-bottom:40px;align-items:flex-start;">
+  <button class="back-btn" onclick="showScreen('screen-teacher-login')">← Back</button>
+  <div style="text-align:center;margin-bottom:20px;width:100%;max-width:860px;">
+    <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--text);">🎨 Teacher Avatar</div>
+    <p style="color:var(--text2);font-size:.9rem;margin-top:4px;">Your students will see your avatar in the room!</p>
+  </div>
+  <div class="avatar-wrap">
+    <div class="avatar-preview-box">
+      <div class="avatar-stage">
+        <span class="av-hat" id="t-av-hat">🎓</span>
+        <span class="av-body" id="t-av-body">🦊</span>
+        <span class="av-acc" id="t-av-acc">📚</span>
+      </div>
+      <div class="av-name-tag" id="t-av-nametag">Ms. Garcia</div>
+      <div class="av-gender-toggle">
+        <button class="gender-btn active" onclick="setTeacherGender('female',this)">♀ Female</button>
+        <button class="gender-btn" onclick="setTeacherGender('male',this)">♂ Male</button>
+        <button class="gender-btn" onclick="setTeacherGender('other',this)">✦ Other</button>
+      </div>
+      <button class="btn btn-primary mt" style="width:100%;" onclick="confirmTeacherAvatar()">✓ Save & Continue</button>
+    </div>
+    <div class="avatar-shop">
+      <div class="shop-section">
+        <div class="shop-title">🐾 Character Body</div>
+        <div class="shop-grid" id="t-shop-body"></div>
+      </div>
+      <div class="shop-section">
+        <div class="shop-title">🎩 Hats & Hair</div>
+        <div class="shop-grid" id="t-shop-hat"></div>
+      </div>
+      <div class="shop-section">
+        <div class="shop-title">⚔️ Accessories</div>
+        <div class="shop-grid" id="t-shop-acc"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ TEACHER DASHBOARD ════════════════ -->
+<div id="screen-teacher-dash" class="dash hidden">
+  <div class="dash-header">
+    <div class="dash-logo">✏️ MENCICOM</div>
+    <div class="dash-nav">
+      <button class="nav-btn active" onclick="tTab('home',this)">🏠 Home</button>
+      <button class="nav-btn" onclick="tTab('create',this)">➕ Create</button>
+      <button class="nav-btn" onclick="tTab('room',this)">🚪 Room</button>
+      <button class="nav-btn" onclick="tTab('classes',this)">🏫 Classes</button>
+      <button class="nav-btn" onclick="tTab('comics',this)">📖 Comics</button>
+      <button class="nav-btn" onclick="tTab('reports',this)">📊 Reports</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span id="t-my-av-disp" style="font-size:1.8rem;cursor:pointer;" title="My Avatar" onclick="showScreen('screen-teacher-avatar')">🦊</span>
+      <button class="btn btn-ghost btn-xs" onclick="showScreen('screen-landing')">Logout</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="t-home" class="dash-body">
+    <div class="sec-title">📊 Dashboard</div>
+    <div class="stats-row">
+      <div class="stat-chip"><span class="stat-val" style="color:var(--accent);">6</span><span class="stat-key">Quizzes</span></div>
+      <div class="stat-chip"><span class="stat-val" style="color:var(--accent3);">4</span><span class="stat-key">Activities</span></div>
+      <div class="stat-chip"><span class="stat-val" style="color:var(--accent2);">2</span><span class="stat-key">Comics</span></div>
+      <div class="stat-chip"><span class="stat-val" style="color:var(--accent4);">28</span><span class="stat-key">Students</span></div>
+      <div class="stat-chip"><span class="stat-val" style="color:var(--accent5);">3</span><span class="stat-key">Classes</span></div>
+    </div>
+    <div class="sec-title">📁 Recent Content</div>
+    <div class="cards-grid">
+      <div class="card" onclick="showScreen('screen-quiz-create')" style="cursor:pointer;"><span class="card-badge b-quiz">Quiz</span><h4>Science Fundamentals</h4><p>10 questions • Multiple Choice</p><div style="display:flex;gap:6px;margin-top:10px;"><span class="tag">👁 12 played</span><span class="tag">⭐ 4.8</span></div></div>
+      <div class="card" style="cursor:pointer;"><span class="card-badge b-activity">Activity</span><h4>Math Fill-in-Blanks</h4><p>8 questions • Fill in Blanks</p><div style="display:flex;gap:6px;margin-top:10px;"><span class="tag">👁 8 played</span></div></div>
+      <div class="card" onclick="showScreen('screen-comic-reader')" style="cursor:pointer;"><span class="card-badge b-comic">Comic</span><h4>The Cell Adventure</h4><p>6 animated pages</p><div style="display:flex;gap:6px;margin-top:10px;"><span class="tag">👁 15 read</span></div></div>
+    </div>
+  </div>
+
+  <!-- CREATE -->
+  <div id="t-create" class="dash-body hidden">
+    <div class="sec-title">➕ Create Content</div>
+    <div class="cards-grid">
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px;" onclick="showScreen('screen-quiz-create')"><div style="font-size:3rem;margin-bottom:10px;">📋</div><h4 style="padding:0;font-size:1.2rem;">New Quiz</h4><p>MC, True/False, Fill-in-Blanks & more</p></div>
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px;" onclick="toast('Activity creator!','info')"><div style="font-size:3rem;margin-bottom:10px;">🎯</div><h4 style="padding:0;font-size:1.2rem;">New Activity</h4><p>Open-ended with file upload support</p></div>
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px;" onclick="openModal('📖 Comic Creator',comicCreatorHTML())"><div style="font-size:3rem;margin-bottom:10px;">📖</div><h4 style="padding:0;font-size:1.2rem;">New Comic</h4><p>Animated moving comics with dialogue</p></div>
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px;" onclick="openModal('📂 Upload File',uploadHTML())"><div style="font-size:3rem;margin-bottom:10px;">📂</div><h4 style="padding:0;font-size:1.2rem;">Upload & Generate</h4><p>AI generates questions from your file</p></div>
+    </div>
+  </div>
+
+  <!-- ROOM MONITOR -->
+  <div id="t-room" class="dash-body hidden">
+    <div class="room-layout">
+      <div>
+        <div class="sec-title">🚪 Live Room Monitor</div>
+        <div class="room-code-box">
+          <div style="font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--text2);margin-bottom:4px;">Room Code</div>
+          <div class="code-big" id="room-code-disp">MCM-4821</div>
+          <p style="font-size:.82rem;color:var(--text2);margin-top:4px;">Share this with your students</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-xs" onclick="genCode()">🔄 New Code</button>
+            <button class="btn btn-success btn-xs" onclick="startSession()">▶ Start Session</button>
+            <button class="btn btn-ghost btn-xs" onclick="toast('Code copied! 📋','ok')">📋 Copy</button>
+          </div>
+        </div>
+        <!-- TEACHER AVATAR VISIBLE IN ROOM -->
+        <div style="background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+          <span style="font-size:2.5rem;" id="t-room-av">🦊</span>
+          <div><div style="font-family:'Fredoka One',cursive;font-size:1rem;" id="t-room-name">Ms. Garcia</div><div style="font-size:.78rem;color:var(--accent3);">● Teacher · Host</div></div>
+        </div>
+        <div class="sec-title" style="font-size:1.1rem;">👥 Students (<span id="stu-count">4</span>/30)</div>
+        <div class="students-grid" id="students-grid"></div>
+      </div>
+      <!-- ROOM CHAT -->
+      <div>
+        <div class="sec-title" style="font-size:1.1rem;">💬 Room Chat</div>
+        <div class="live-chat">
+          <div class="chat-header"><div class="chat-live-dot"></div> Live Chat</div>
+          <div class="chat-messages" id="t-chat-msgs"></div>
+          <div class="chat-emoji-bar">
+            <button class="em-btn" onclick="teacherSendEmoji('👍')">👍</button>
+            <button class="em-btn" onclick="teacherSendEmoji('🎉')">🎉</button>
+            <button class="em-btn" onclick="teacherSendEmoji('⭐')">⭐</button>
+            <button class="em-btn" onclick="teacherSendEmoji('🔥')">🔥</button>
+            <button class="em-btn" onclick="teacherSendEmoji('❓')">❓</button>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-inp" id="t-chat-inp" placeholder="Message students..." onkeydown="if(event.key==='Enter')teacherSendMsg()">
+            <button class="send-btn" onclick="teacherSendMsg()">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASSES -->
+  <div id="t-classes" class="dash-body hidden">
+    <div class="sec-title">🏫 My Classes</div>
+    <button class="btn btn-primary btn-sm" style="margin-bottom:20px;" onclick="openModal('Create Class',createClassHTML())">+ New Class</button>
+    <div class="class-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+        <div><div style="font-family:'Fredoka One',cursive;font-size:1.2rem;">Grade 7 – Science</div><div style="font-size:.82rem;color:var(--text2);">22 students • 6 quizzes</div></div>
+        <button class="gc-btn" onclick="toast('Syncing to Google Classroom...','info')">🎓 Sync to Google Classroom</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag">📋 6 Quizzes</span><span class="tag">🎯 3 Activities</span><span class="tag">📖 1 Comic</span></div>
+    </div>
+    <div class="class-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+        <div><div style="font-family:'Fredoka One',cursive;font-size:1.2rem;">Grade 8 – Math</div><div style="font-size:.82rem;color:var(--text2);">18 students • 4 quizzes</div></div>
+        <button class="gc-btn" onclick="toast('Syncing to Google Classroom...','info')">🎓 Sync to Google Classroom</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag">📋 4 Quizzes</span><span class="tag">🎯 2 Activities</span></div>
+    </div>
+  </div>
+
+  <!-- COMICS -->
+  <div id="t-comics" class="dash-body hidden">
+    <div class="sec-title">📖 Comics</div>
+    <div class="cards-grid">
+      <div class="card" style="cursor:pointer;" onclick="showScreen('screen-comic-reader')"><span class="card-badge b-comic">Comic</span><h4>The Cell Adventure</h4><p>6 animated pages • Biology</p></div>
+      <div class="card" style="cursor:pointer;" onclick="showScreen('screen-comic-reader')"><span class="card-badge b-comic">Comic</span><h4>Journey Through Space</h4><p>8 animated pages • Science</p></div>
+      <div class="card" style="cursor:pointer;text-align:center;padding:28px;" onclick="openModal('📖 Comic Creator',comicCreatorHTML())"><div style="font-size:2.5rem;margin-bottom:8px;">➕</div><h4 style="padding:0;">Create Comic</h4></div>
+    </div>
+  </div>
+
+  <!-- REPORTS -->
+  <div id="t-reports" class="dash-body hidden">
+    <div class="sec-title">📊 Reports & Analytics</div>
+    <div class="report-tabs">
+      <button class="rep-tab active" onclick="repTab('overview',this)">📈 Overview</button>
+      <button class="rep-tab" onclick="repTab('students',this)">👥 Students</button>
+      <button class="rep-tab" onclick="repTab('quizzes',this)">📋 Quizzes</button>
+      <button class="rep-tab" onclick="repTab('engagement',this)">💡 Engagement</button>
+    </div>
+    <div id="rep-overview">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:22px;">
+        <div class="stat-chip"><span class="stat-val" style="color:var(--accent3);">84%</span><span class="stat-key">Avg Score</span></div>
+        <div class="stat-chip"><span class="stat-val" style="color:var(--accent4);">91%</span><span class="stat-key">Participation</span></div>
+        <div class="stat-chip"><span class="stat-val" style="color:var(--accent2);">7min</span><span class="stat-key">Avg Time/Quiz</span></div>
+        <div class="stat-chip"><span class="stat-val" style="color:var(--accent);">28</span><span class="stat-key">Active Students</span></div>
+      </div>
+      <div class="report-card">
+        <div class="rep-header"><div class="rep-title">Quiz Performance Overview</div></div>
+        ${[['Science Fundamentals',84,'var(--accent3)'],['Math Activity',72,'var(--accent4)'],['History Quiz',91,'var(--accent3)'],['English Grammar',65,'var(--accent2)']].map(([n,v,c])=>`
+          <div class="rep-bar-wrap"><div class="rep-bar-label"><span>${n}</span><span style="font-weight:800;">${v}%</span></div>
+          <div class="rep-bar"><div class="rep-bar-fill" style="width:${v}%;background:${c};"></div></div></div>
+        `).join('')}
+      </div>
+    </div>
+    <div id="rep-students" class="hidden">
+      <div class="report-card">
+        <div class="rep-header"><div class="rep-title">Student Performance</div></div>
+        <table class="rep-table">
+          <thead><tr><th>Student</th><th>Avatar</th><th>Quizzes</th><th>Avg Score</th><th>Status</th></tr></thead>
+          <tbody>
+            ${[['Alex','🐱',7,88,'High'],['Jamie','🦊',6,74,'Mid'],['Sam','🐸',7,92,'High'],['Riley','🦄',5,61,'Low'],['Morgan','🐧',4,78,'Mid']].map(([n,av,q,s,st])=>`
+            <tr><td><strong>${n}</strong></td><td>${av}</td><td>${q}</td><td>${s}%</td><td><span class="score-pill sp-${st.toLowerCase()}">${st}</span></td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="rep-quizzes" class="hidden">
+      <div class="report-card">
+        <div class="rep-header"><div class="rep-title">Quiz Analytics</div></div>
+        <table class="rep-table">
+          <thead><tr><th>Quiz</th><th>Times Played</th><th>Avg Score</th><th>Hardest Q</th></tr></thead>
+          <tbody>
+            <tr><td>Science Fundamentals</td><td>12</td><td>84%</td><td>Q4: Photosynthesis</td></tr>
+            <tr><td>Math Activity</td><td>8</td><td>72%</td><td>Q6: Fractions</td></tr>
+            <tr><td>History Quiz</td><td>10</td><td>91%</td><td>Q2: Dates</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="rep-engagement" class="hidden">
+      <div class="report-card">
+        <div class="rep-header"><div class="rep-title">Student Engagement</div></div>
+        ${[['Alex',95],['Sam',90],['Jamie',78],['Riley',62],['Morgan',55]].map(([n,v])=>`
+          <div class="rep-bar-wrap"><div class="rep-bar-label"><span>🐱 ${n}</span><span style="font-weight:800;">${v}%</span></div>
+          <div class="rep-bar"><div class="rep-bar-fill" style="width:${v}%;background:var(--accent);"></div></div></div>
+        `).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ QUIZ CREATOR ════════════════ -->
+<div id="screen-quiz-create" class="dash hidden">
+  <div class="dash-header">
+    <div class="dash-logo">📋 Quiz Creator</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-success btn-xs" onclick="saveQuiz()">💾 Save & Publish</button>
+      <button class="btn btn-ghost btn-xs" onclick="goBackDash()">✕ Close</button>
+    </div>
+  </div>
+  <div class="dash-body">
+    <label class="lbl">Quiz Title</label>
+    <input class="inp" value="Science Fundamentals" style="max-width:500px;margin-bottom:16px;">
+    <label class="lbl">Question Type for New Question</label>
+    <div class="qtype-tabs">
+      <button class="qtab active" onclick="selQType(this,'mc')">🔘 Multiple Choice</button>
+      <button class="qtab" onclick="selQType(this,'ms')">☑️ Multi-Select</button>
+      <button class="qtab" onclick="selQType(this,'tf')">✅ True / False</button>
+      <button class="qtab" onclick="selQType(this,'fb')">✏️ Fill in Blanks</button>
+      <button class="qtab" onclick="selQType(this,'oe')">📝 Open Ended</button>
+    </div>
+    <div id="q-area">
+      <div class="q-card" style="margin-top:8px;">
+        <div class="q-num-badge">Q 1</div>
+        <label class="lbl" style="margin-top:20px;">Question</label>
+        <input class="inp" value="What is the powerhouse of the cell?">
+        <label class="lbl">Add Image (optional)</label>
+        <div class="upload-zone" style="padding:14px;" onclick="toast('Image upload','info')"><span>🖼️ Click to upload image</span></div>
+        <label class="lbl">Answers</label>
+        <div id="q1-opts">
+          <div class="opt-row"><input class="inp" value="Mitochondria"><button class="correct-btn on" onclick="this.classList.toggle('on')">✓ Correct</button></div>
+          <div class="opt-row"><input class="inp" value="Nucleus"><button class="correct-btn" onclick="this.classList.toggle('on')">✓ Correct</button></div>
+          <div class="opt-row"><input class="inp" value="Ribosome"><button class="correct-btn" onclick="this.classList.toggle('on')">✓ Correct</button></div>
+          <div class="opt-row"><input class="inp" value="Cell Wall"><button class="correct-btn" onclick="this.classList.toggle('on')">✓ Correct</button></div>
+        </div>
+        <button class="btn btn-ghost btn-xs" style="margin-top:8px;" onclick="addOpt(this.previousElementSibling)">+ Option</button>
+        <div class="time-row">
+          <label>⏱ Time Limit:</label>
+          <select class="time-select">
+            <option>No limit</option>
+            <option selected>15 seconds</option>
+            <option>30 seconds</option>
+            <option>45 seconds</option>
+            <option>60 seconds</option>
+            <option>90 seconds</option>
+            <option>2 minutes</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="addQuestion()">+ Add Question</button>
+    <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;">
+    <div class="upload-zone" onclick="openModal('📂 Upload File',uploadHTML())">
+      <div class="u-icon">📂</div>
+      <p>Upload PDF, DOCX, PPTX — we'll auto-generate questions from your content</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ STUDENT ROOM (WAITING) ════════════════ -->
+<div id="screen-student-room" class="dash hidden">
+  <div class="dash-header">
+    <div class="dash-logo">✏️ MENCICOM</div>
+    <div style="font-size:.85rem;color:var(--text2);">Room: <strong id="stu-room-code-disp">MCM-4821</strong></div>
+    <span id="my-av-header" style="font-size:1.8rem;">🐱</span>
+  </div>
+  <div class="stu-room-layout">
+    <div class="room-students-panel">
+      <div class="stu-hero-row">
+        <span class="my-av-big" id="stu-room-my-av">🐱</span>
+        <div class="stu-info">
+          <h2 id="stu-room-my-name">Alex</h2>
+          <p>Waiting for teacher to start...</p>
+          <span class="waiting-badge"><div class="waiting-dot"></div> Waiting</span>
+        </div>
+      </div>
+      <!-- TEACHER AVATAR IN STUDENT ROOM -->
+      <div style="background:linear-gradient(135deg,rgba(124,92,255,.08),rgba(255,107,157,.08));border:2px solid rgba(124,92,255,.2);border-radius:var(--r-sm);padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:2.5rem;">🦊</span>
+        <div><div style="font-family:'Fredoka One',cursive;font-size:.95rem;">Ms. Garcia</div><div style="font-size:.75rem;color:var(--accent3);">● Teacher is here!</div></div>
+      </div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:10px;">👥 Students in Room</div>
+      <div class="students-grid" id="stu-room-peers"></div>
+    </div>
+    <!-- STU CHAT -->
+    <div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:10px;">💬 Chat with Classmates</div>
+      <div class="live-chat">
+        <div class="chat-header"><div class="chat-live-dot"></div> Room Chat</div>
+        <div class="chat-messages" id="stu-chat-msgs"></div>
+        <div class="chat-emoji-bar">
+          <button class="em-btn" onclick="stuSendEmoji('😄')">😄</button>
+          <button class="em-btn" onclick="stuSendEmoji('👋')">👋</button>
+          <button class="em-btn" onclick="stuSendEmoji('🙌')">🙌</button>
+          <button class="em-btn" onclick="stuSendEmoji('😂')">😂</button>
+          <button class="em-btn" onclick="stuSendEmoji('🔥')">🔥</button>
+          <button class="em-btn" onclick="stuSendEmoji('💯')">💯</button>
+          <button class="em-btn" onclick="stuSendEmoji('❤️')">❤️</button>
+          <button class="em-btn" onclick="stuSendEmoji('🤔')">🤔</button>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-inp" id="stu-chat-inp" placeholder="Say something..." onkeydown="if(event.key==='Enter')stuSendMsg()">
+          <button class="send-btn" onclick="stuSendMsg()">→</button>
+        </div>
+      </div>
+      <button class="btn btn-success mt" style="width:100%;" onclick="showScreen('screen-student-dash')">Go to My Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ STUDENT DASHBOARD ════════════════ -->
+<div id="screen-student-dash" class="dash hidden">
+  <div class="dash-header">
+    <div class="dash-logo">✏️ MENCICOM</div>
+    <div class="dash-nav">
+      <button class="nav-btn active" onclick="sTab('home',this)">🏠 Home</button>
+      <button class="nav-btn" onclick="sTab('quizzes',this)">📋 Quizzes</button>
+      <button class="nav-btn" onclick="sTab('comics',this)">📖 Comics</button>
+      <button class="nav-btn" onclick="sTab('room',this)">🚪 Room</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span id="s-av-header" style="font-size:1.8rem;cursor:pointer;" onclick="showScreen('screen-avatar')">🐱</span>
+      <button class="btn btn-ghost btn-xs" onclick="showScreen('screen-landing')">Logout</button>
+    </div>
+  </div>
+  <!-- STU HOME -->
+  <div id="s-home">
+    <div class="stu-hero-wrap">
+      <span class="stu-av-big" id="s-av-big">🐱</span>
+      <div class="stu-greet">
+        <h2>Hey, <span id="s-name-disp">Alex</span>! 👋</h2>
+        <p>Room <strong>MCM-4821</strong> • Ready to learn today?</p>
+      </div>
+    </div>
+    <div class="dash-body" style="padding-top:16px;">
+      <div class="stats-row">
+        <div class="stat-chip"><span class="stat-val" style="color:var(--accent);">7</span><span class="stat-key">Quizzes Done</span></div>
+        <div class="stat-chip"><span class="stat-val" style="color:var(--accent3);">84%</span><span class="stat-key">Avg Score</span></div>
+        <div class="stat-chip"><span class="stat-val" style="color:var(--accent2);">3</span><span class="stat-key">Comics Read</span></div>
+        <div class="stat-chip"><span class="stat-val" style="color:var(--accent4);">⭐12</span><span class="stat-key">Stars</span></div>
+      </div>
+      <div class="sec-title">📚 Available Activities</div>
+      <div class="activity-list">
+        <div class="act-item" onclick="showScreen('screen-quiz-play')"><div class="act-ico" style="background:rgba(124,92,255,.15);">📋</div><div class="act-info"><h5>Science Fundamentals</h5><p>10 questions • Multiple Choice • 15s limit</p></div><span style="color:var(--text2);">→</span></div>
+        <div class="act-item" onclick="showScreen('screen-quiz-play')"><div class="act-ico" style="background:rgba(0,229,160,.15);">🎯</div><div class="act-info"><h5>Math Fill-in-Blanks</h5><p>8 questions • Fill in Blanks</p></div><span style="color:var(--text2);">→</span></div>
+        <div class="act-item" onclick="showScreen('screen-comic-reader')"><div class="act-ico" style="background:rgba(255,107,157,.15);">📖</div><div class="act-info"><h5>The Cell Adventure</h5><p>Comic • 6 animated pages</p></div><span style="color:var(--text2);">→</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="s-quizzes" class="dash-body hidden">
+    <div class="sec-title">📋 My Quizzes</div>
+    <div class="activity-list">
+      <div class="act-item" onclick="showScreen('screen-quiz-play')"><div class="act-ico" style="background:rgba(124,92,255,.15);">📋</div><div class="act-info"><h5>Science Fundamentals</h5><p>Score: 8/10 ✅</p></div><span style="color:var(--accent3);font-weight:800;">80%</span></div>
+      <div class="act-item" onclick="showScreen('screen-quiz-play')"><div class="act-ico" style="background:rgba(0,229,160,.15);">🎯</div><div class="act-info"><h5>Math Activity</h5><p>Not started yet</p></div><span style="color:var(--text2);">→</span></div>
+    </div>
+  </div>
+  <div id="s-comics" class="dash-body hidden">
+    <div class="sec-title">📖 Comics</div>
+    <div class="cards-grid">
+      <div class="card" style="cursor:pointer;" onclick="showScreen('screen-comic-reader')"><span class="card-badge b-comic">Comic</span><h4>The Cell Adventure</h4><p>6 animated pages</p></div>
+      <div class="card" style="cursor:pointer;" onclick="showScreen('screen-comic-reader')"><span class="card-badge b-comic">Comic</span><h4>Journey Through Space</h4><p>8 animated pages</p></div>
+    </div>
+  </div>
+  <div id="s-room" class="dash-body hidden">
+    <div class="sec-title">🚪 Room</div>
+    <button class="btn btn-success btn-sm" onclick="showScreen('screen-student-room')">🚪 Go to Room</button>
+  </div>
+</div>
+
+<!-- ════════════════ QUIZ PLAYER ════════════════ -->
+<div id="screen-quiz-play" class="screen hidden" style="padding:0;justify-content:flex-start;background:var(--bg);">
+  <div class="quiz-header">
+    <div><div class="quiz-title">Science Fundamentals</div><div class="q-sub" id="q-prog-txt">Question 1 of 5</div></div>
+    <div class="timer-badge" id="q-timer">15</div>
+    <button class="btn btn-ghost btn-xs" onclick="confirmLeave()">✕ Exit</button>
+  </div>
+  <div class="quiz-prog-wrap"><div class="quiz-prog-fill" id="q-prog-bar" style="width:20%;"></div></div>
+  <div class="quiz-body" id="quiz-body"></div>
+  <!-- NO-LEAVE WARNING -->
+  <div class="no-leave-overlay hidden" id="leave-overlay">
+    <div style="font-size:4rem;margin-bottom:12px;">🚫</div>
+    <h2>Can't Leave During Quiz!</h2>
+    <p>You must complete the quiz before leaving. Leaving counts as an incomplete submission.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <button class="btn btn-primary btn-sm" onclick="document.getElementById('leave-overlay').classList.add('hidden')">Continue Quiz</button>
+      <button class="btn btn-ghost btn-sm" onclick="forceExit()">Submit & Exit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SCORE ════════════════ -->
+<div id="screen-score" class="screen hidden">
+  <button class="back-btn" onclick="showScreen('screen-student-dash')">← Dashboard</button>
+  <div class="score-wrap">
+    <div class="score-hero" id="score-hero">🎉 Quiz Complete!</div>
+    <div class="score-circle">
+      <svg class="score-ring" viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="var(--surface2)" stroke-width="12"/><circle id="score-arc" cx="80" cy="80" r="70" fill="none" stroke="var(--accent3)" stroke-width="12" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="440" transform="rotate(-90 80 80)" style="transition:stroke-dashoffset 1.2s ease;"/></svg>
+      <div class="score-inner">
+        <div class="score-num" id="score-num">0/5</div>
+        <div class="score-lbl">Score</div>
+      </div>
+    </div>
+    <div id="score-pct" style="font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--accent3);margin-bottom:18px;"></div>
+    <div class="breakdown-card" id="score-breakdown"></div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" onclick="retryQuiz()">🔄 Try Again</button>
+      <button class="btn btn-ghost btn-sm" onclick="showScreen('screen-student-dash')">🏠 Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ COMIC READER ════════════════ -->
+<div id="screen-comic-reader" class="comic-reader hidden">
+  <div class="comic-bar">
+    <button class="back-btn" style="position:static;" onclick="goBackFromComic()">← Back</button>
+    <div class="comic-t">📖 The Cell Adventure</div>
+    <div style="font-size:.82rem;color:var(--text2);" id="comic-pg-ind">Page 1/6</div>
+  </div>
+  <div class="comic-stage">
+    <div class="comic-page" id="comic-pg-el" onclick="comicNext()"></div>
+  </div>
+  <div class="comic-nav">
+    <button class="c-nav-btn" id="c-prev" onclick="comicPrev(event)" disabled>← Prev</button>
+    <div class="pg-dots" id="pg-dots"></div>
+    <button class="c-nav-btn" id="c-next" onclick="comicNext()">Next →</button>
+  </div>
+  <p style="color:var(--text2);font-size:.75rem;margin:8px 0 24px;">Click page or → to turn</p>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay hidden" id="modal-ol" onclick="closeModal(event)">
+  <div class="modal" id="modal-cnt">
+    <div class="modal-hdr">
+      <h3 id="modal-t"></h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-b"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+const S = {
+  role: null,
+  name: 'Alex',
+  gender: 'other',
+  avBody: '🐱', avHat: '🎩', avAcc: '⚔️', avOutfit: '', avBg: '#7c5cff',
+  tAvBody: '🦊', tAvHat: '🎓', tAvAcc: '📚',
+  tName: 'Ms. Garcia',
+  qIdx: 0, qAnswers: [], timer: null, timerVal: 15,
+  comicPg: 0, comicFlip: false,
+  chatMsgs: [],
+};
+
+const SHOP = {
+  body: ['🐱','🦊','🐸','🦄','🐧','🦋','🐺','🦁','🐙','🦖','🐼','🦅','🐯','🦉','🐨','🦊'],
+  hat: ['none','🎩','🎓','👒','⛑️','🎅','👑','🪖','🪭','🎭','🎪','🌂'],
+  outfit: ['none','👕','👗','🥼','🧥','👘','🦺','🩱','🥻'],
+  acc: ['none','⚔️','🛡️','📚','🎸','🌟','🏆','🎀','🌈','💎','🔮'],
+  bg: ['#7c5cff','#ff6b9d','#00e5a0','#ffd166','#4ecdc4','#ff6b6b','#4d96ff','#f72585']
+};
+
+// ═══════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', isDark?'light':'dark');
+  document.getElementById('theme-icon').textContent = isDark?'☀️':'🌙';
+  document.getElementById('theme-label').textContent = isDark?'Light':'Dark';
+}
+
+// ═══════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('[id^="screen-"]').forEach(e=>e.classList.add('hidden'));
+  const el = document.getElementById(id);
+  if(el) el.classList.remove('hidden');
+  if(id==='screen-quiz-play') initQuiz();
+  if(id==='screen-comic-reader') initComic();
+  if(id==='screen-teacher-dash') initTDash();
+  if(id==='screen-student-dash') initSDash();
+  if(id==='screen-avatar') initAvatarShop();
+  if(id==='screen-teacher-avatar') initTeacherAvatarShop();
+  if(id==='screen-student-room') initStudentRoom();
+}
+function tTab(tab,btn) {
+  ['home','create','room','classes','comics','reports'].forEach(t=>{
+    const el = document.getElementById('t-'+t);
+    if(el) el.classList.add('hidden');
+  });
+  document.querySelectorAll('#screen-teacher-dash .nav-btn').forEach(b=>b.classList.remove('active'));
+  const el = document.getElementById('t-'+tab);
+  if(el) el.classList.remove('hidden');
+  if(btn) btn.classList.add('active');
+}
+function sTab(tab,btn) {
+  ['home','quizzes','comics','room'].forEach(t=>{
+    const el = document.getElementById('s-'+t);
+    if(el) el.classList.add('hidden');
+  });
+  document.querySelectorAll('#screen-student-dash .nav-btn').forEach(b=>b.classList.remove('active'));
+  const el = document.getElementById('s-'+tab);
+  if(el) el.classList.remove('hidden');
+  if(btn) btn.classList.add('active');
+}
+function repTab(tab,btn) {
+  ['overview','students','quizzes','engagement'].forEach(t=>{
+    const el = document.getElementById('rep-'+t);
+    if(el) el.classList.add('hidden');
+  });
+  document.querySelectorAll('.rep-tab').forEach(b=>b.classList.remove('active'));
+  const el = document.getElementById('rep-'+tab);
+  if(el) el.classList.remove('hidden');
+  if(btn) btn.classList.add('active');
+}
+function goBackDash() { showScreen(S.role==='teacher'?'screen-teacher-dash':'screen-student-dash'); }
+function goBackFromComic() { showScreen(S.role==='teacher'?'screen-teacher-dash':'screen-student-dash'); }
+
+// ═══════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════
+function teacherLogin() {
+  S.role='teacher';
+  S.tName = document.getElementById('t-name').value.trim() || 'Ms. Garcia';
+  showScreen('screen-teacher-avatar');
+  toast('Welcome! Set up your avatar 🎨','ok');
+}
+function googleLogin(role) {
+  toast('Signing in with Google... 🔑','info');
+  setTimeout(()=>{
+    if(role==='teacher'){S.role='teacher';showScreen('screen-teacher-avatar');}
+    else {S.role='student';S.name='Alex';showScreen('screen-avatar');}
+  },900);
+}
+function studentJoin() {
+  S.name = document.getElementById('s-name').value.trim() || 'Alex';
+  S.role='student';
+  showScreen('screen-avatar');
+  toast(`Welcome, ${S.name}! 🎒 Set up your avatar!`,'ok');
+}
+function setGender(g,btn) {
+  S.gender=g;
+  document.querySelectorAll('#screen-avatar .gender-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setTeacherGender(g,btn) {
+  document.querySelectorAll('#screen-teacher-avatar .gender-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function confirmAvatar() {
+  updateStudentAvatarDisplay();
+  showScreen('screen-student-room');
+  toast(`Avatar saved! Welcome to the room, ${S.name}! 🚪`,'ok');
+}
+function confirmTeacherAvatar() {
+  document.getElementById('t-my-av-disp').textContent = S.tAvBody;
+  document.getElementById('t-room-av').textContent = S.tAvBody;
+  document.getElementById('t-room-name').textContent = S.tName;
+  showScreen('screen-teacher-dash');
+  toast(`Avatar saved! Welcome, ${S.tName}! 👩‍🏫`,'ok');
+}
+function updateStudentAvatarDisplay() {
+  ['s-av-big','s-av-header','my-av-header','stu-room-my-av','s-av-header'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.textContent=S.avBody;
+  });
+  document.getElementById('av-nametag').textContent = S.name;
+}
+
+// ═══════════════════════════════════════
+// AVATAR SHOP
+// ═══════════════════════════════════════
+function initAvatarShop() {
+  document.getElementById('av-nametag').textContent = S.name;
+  document.getElementById('av-body').textContent = S.avBody;
+  document.getElementById('av-hat').textContent = S.avHat;
+  document.getElementById('av-acc').textContent = S.avAcc;
+  buildShop('shop-body', SHOP.body, 'body');
+  buildShop('shop-hat', SHOP.hat, 'hat');
+  buildShop('shop-outfit', SHOP.outfit, 'outfit');
+  buildShop('shop-acc', SHOP.acc, 'acc');
+  buildBgShop('shop-bg');
+}
+function initTeacherAvatarShop() {
+  document.getElementById('t-av-nametag').textContent = S.tName;
+  document.getElementById('t-av-body').textContent = S.tAvBody;
+  document.getElementById('t-av-hat').textContent = S.tAvHat;
+  document.getElementById('t-av-acc').textContent = S.tAvAcc;
+  buildTeacherShop('t-shop-body',SHOP.body,'tbody');
+  buildTeacherShop('t-shop-hat',SHOP.hat,'that');
+  buildTeacherShop('t-shop-acc',SHOP.acc,'tacc');
+}
+function buildShop(containerId, items, type) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = items.map(item=>`
+    <div class="shop-item ${item==='none'?'none-item':''} ${getAv(type)===item?'active':''}" onclick="setAv('${type}','${item}','${containerId}',this)">${item==='none'?'✕':item}</div>
+  `).join('');
+}
+function buildTeacherShop(containerId, items, type) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = items.map(item=>`
+    <div class="shop-item ${item==='none'?'none-item':''}" onclick="setTAv('${type}','${item}','${containerId}',this)">${item==='none'?'✕':item}</div>
+  `).join('');
+}
+function buildBgShop(containerId) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = SHOP.bg.map(col=>`
+    <div class="shop-item" onclick="setAvBg('${col}',this)" style="background:${col};border-color:${col===S.avBg?'#fff':'transparent'};font-size:.6rem;"></div>
+  `).join('');
+}
+function getAv(type) {
+  return {body:S.avBody,hat:S.avHat,acc:S.avAcc,outfit:S.avOutfit}[type];
+}
+function setAv(type,val,cId,el) {
+  if(type==='body'){S.avBody=val;document.getElementById('av-body').textContent=val;}
+  if(type==='hat'){S.avHat=val==='none'?'':val;document.getElementById('av-hat').textContent=S.avHat;}
+  if(type==='acc'){S.avAcc=val==='none'?'':val;document.getElementById('av-acc').textContent=S.avAcc;}
+  if(type==='outfit'){S.avOutfit=val==='none'?'':val;}
+  document.querySelectorAll('#'+cId+' .shop-item').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+}
+function setTAv(type,val,cId,el) {
+  if(type==='tbody'){S.tAvBody=val;document.getElementById('t-av-body').textContent=val;}
+  if(type==='that'){S.tAvHat=val==='none'?'':val;document.getElementById('t-av-hat').textContent=S.tAvHat;}
+  if(type==='tacc'){S.tAvAcc=val==='none'?'':val;document.getElementById('t-av-acc').textContent=S.tAvAcc;}
+  document.querySelectorAll('#'+cId+' .shop-item').forEach(e=>e.classList.remove('active'));
+  el.classList.add('active');
+}
+function setAvBg(col,el) {
+  S.avBg=col;
+  document.querySelectorAll('#shop-bg .shop-item').forEach(e=>e.style.borderColor='transparent');
+  el.style.borderColor='#fff';
+  document.querySelector('.av-body').style.filter=`drop-shadow(0 8px 20px ${col}88)`;
+}
+
+// ═══════════════════════════════════════
+// TEACHER DASH INIT
+// ═══════════════════════════════════════
+function initTDash() {
+  tTab('home', document.querySelector('#screen-teacher-dash .nav-btn'));
+  renderStudentsGrid();
+  populateTChat();
+}
+function renderStudentsGrid() {
+  const students = [
+    {name:'Alex',av:'🐱',prog:60,online:true},
+    {name:'Jamie',av:'🦊',prog:40,online:true},
+    {name:'Sam',av:'🐸',prog:80,online:true},
+    {name:'Riley',av:'🦄',prog:20,online:true},
+    {name:'Morgan',av:'🐧',prog:0,online:false},
+    {name:'Jordan',av:'🦋',prog:0,online:false},
+  ];
+  const g=document.getElementById('students-grid');
+  if(!g) return;
+  document.getElementById('stu-count').textContent=students.filter(s=>s.online).length;
+  g.innerHTML=students.map(s=>`
+    <div class="s-chip ${s.online?'online':''}">
+      <span class="s-emo">${s.av}</span>
+      <div class="s-nm">${s.name}</div>
+      <div class="s-prog">${s.online?(s.prog+'% done'):'Not joined'}</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${s.prog}%"></div></div>
+    </div>`).join('');
+}
+function populateTChat() {
+  const msgs = [
+    {av:'🐱',name:'Alex',msg:'Hi everyone! 👋'},
+    {av:'🦊',name:'Jamie',msg:'Ready for the quiz! 🔥'},
+    {av:'🐸',name:'Sam',msg:'😄'},
+  ];
+  const c=document.getElementById('t-chat-msgs');
+  if(!c) return;
+  c.innerHTML=msgs.map(m=>`<div class="chat-msg"><span class="chat-av">${m.av}</span><div class="chat-bubble"><div class="chat-name">${m.name}</div>${m.msg}</div></div>`).join('');
+  c.scrollTop=c.scrollHeight;
+}
+function teacherSendMsg() {
+  const inp=document.getElementById('t-chat-inp');
+  const v=inp.value.trim();
+  if(!v) return;
+  const c=document.getElementById('t-chat-msgs');
+  c.innerHTML+=`<div class="chat-msg"><span class="chat-av">${S.tAvBody}</span><div class="chat-bubble" style="border-left:3px solid var(--accent);"><div class="chat-name" style="color:var(--accent2);">${S.tName} (Teacher)</div>${v}</div></div>`;
+  c.scrollTop=c.scrollHeight;
+  inp.value='';
+  floatEmoji('💬',window.innerWidth/2,window.innerHeight-80);
+}
+function teacherSendEmoji(em) {
+  const c=document.getElementById('t-chat-msgs');
+  c.innerHTML+=`<div class="chat-msg"><span class="chat-av">${S.tAvBody}</span><div class="chat-bubble"><div class="chat-name" style="color:var(--accent2);">${S.tName}</div><span style="font-size:1.5rem;">${em}</span></div></div>`;
+  c.scrollTop=c.scrollHeight;
+  floatEmoji(em,window.innerWidth/2,window.innerHeight/2);
+}
+function genCode() {
+  const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c='MCM-';
+  for(let i=0;i<4;i++) c+=ch[Math.floor(Math.random()*ch.length)];
+  document.getElementById('room-code-disp').textContent=c;
+  toast('New room code generated! 🔑','ok');
+}
+function startSession() { toast('Session started! ▶ Students can now answer.','ok'); }
+
+// ═══════════════════════════════════════
+// STUDENT ROOM
+// ═══════════════════════════════════════
+function initStudentRoom() {
+  document.getElementById('stu-room-my-av').textContent=S.avBody;
+  document.getElementById('stu-room-my-name').textContent=S.name;
+  const peers=[
+    {name:'Jamie',av:'🦊'},{name:'Sam',av:'🐸'},{name:'Riley',av:'🦄'},{name:'Alex',av:'🐱'},{name:'Morgan',av:'🐧'}
+  ].filter(p=>p.name!==S.name);
+  const g=document.getElementById('stu-room-peers');
+  g.innerHTML=peers.map(p=>`<div class="s-chip online"><span class="s-emo">${p.av}</span><div class="s-nm">${p.name}</div><div class="s-prog">● Online</div></div>`).join('');
+  const sc=document.getElementById('stu-chat-msgs');
+  sc.innerHTML=`<div class="chat-msg"><span class="chat-av">🦊</span><div class="chat-bubble"><div class="chat-name">Jamie</div>Hey everyone! 👋</div></div>
+  <div class="chat-msg"><span class="chat-av">🐸</span><div class="chat-bubble"><div class="chat-name">Sam</div>Ready to learn! 📚</div></div>`;
+  sc.scrollTop=sc.scrollHeight;
+}
+function stuSendEmoji(em) {
+  const c=document.getElementById('stu-chat-msgs');
+  c.innerHTML+=`<div class="chat-msg"><span class="chat-av">${S.avBody}</span><div class="chat-bubble" style="border-left:3px solid var(--accent3);"><div class="chat-name" style="color:var(--accent3);">You</div><span style="font-size:1.5rem;">${em}</span></div></div>`;
+  c.scrollTop=c.scrollHeight;
+  floatEmoji(em,window.innerWidth-100,window.innerHeight/2);
+}
+function stuSendMsg() {
+  const inp=document.getElementById('stu-chat-inp');
+  const v=inp.value.trim();
+  if(!v) return;
+  const c=document.getElementById('stu-chat-msgs');
+  c.innerHTML+=`<div class="chat-msg"><span class="chat-av">${S.avBody}</span><div class="chat-bubble" style="border-left:3px solid var(--accent3);"><div class="chat-name" style="color:var(--accent3);">You</div>${v}</div></div>`;
+  c.scrollTop=c.scrollHeight;
+  inp.value='';
+}
+
+// ═══════════════════════════════════════
+// STUDENT DASH
+// ═══════════════════════════════════════
+function initSDash() {
+  document.getElementById('s-av-big').textContent=S.avBody;
+  document.getElementById('s-av-header').textContent=S.avBody;
+  document.getElementById('s-name-disp').textContent=S.name;
+  sTab('home', document.querySelector('#screen-student-dash .nav-btn'));
+}
+
+// ═══════════════════════════════════════
+// QUIZ BUILDER
+// ═══════════════════════════════════════
+let curQType='mc';
+function selQType(btn,t) {
+  curQType=t;
+  document.querySelectorAll('.qtab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function addOpt(container) {
+  const row=document.createElement('div');
+  row.className='opt-row';
+  row.innerHTML=`<input class="inp" placeholder="Option..."><button class="correct-btn" onclick="this.classList.toggle('on')">✓ Correct</button>`;
+  container.insertBefore(row, container.querySelector('.btn-xs'));
+}
+function addQuestion() {
+  const area=document.getElementById('q-area');
+  const num=area.querySelectorAll('.q-card').length+1;
+  const c=document.createElement('div');
+  c.className='q-card';
+  c.style.marginTop='8px';
+  c.innerHTML=`<div class="q-num-badge">Q ${num}</div>
+    <label class="lbl" style="margin-top:20px;">Question</label>
+    <input class="inp" placeholder="Type your question here...">
+    <label class="lbl">Answers</label>
+    <div>
+      <div class="opt-row"><input class="inp" placeholder="Option A"><button class="correct-btn" onclick="this.classList.toggle('on')">✓ Correct</button></div>
+      <div class="opt-row"><input class="inp" placeholder="Option B"><button class="correct-btn" onclick="this.classList.toggle('on')">✓ Correct</button></div>
+    </div>
+    <button class="btn btn-ghost btn-xs" style="margin-top:8px;" onclick="addOpt(this.previousElementSibling)">+ Option</button>
+    <div class="time-row">
+      <label>⏱ Time Limit:</label>
+      <select class="time-select"><option>No limit</option><option selected>15 seconds</option><option>30 seconds</option><option>45 seconds</option><option>60 seconds</option><option>90 seconds</option><option>2 minutes</option></select>
+    </div>`;
+  area.appendChild(c);
+  toast('Question added! ✅','ok');
+  c.scrollIntoView({behavior:'smooth'});
+}
+function saveQuiz() {
+  toast('Quiz saved & published! 🎉','ok');
+  setTimeout(()=>showScreen('screen-teacher-dash'),900);
+}
+
+// ═══════════════════════════════════════
+// QUIZ PLAYER
+// ═══════════════════════════════════════
+const QUIZ = [
+  {type:'mc',q:'What is the powerhouse of the cell?',opts:['Mitochondria','Nucleus','Ribosome','Cell Wall'],correct:0,time:15},
+  {type:'tf',q:'The Earth orbits around the Sun.',opts:['True','False'],correct:0,time:10},
+  {type:'mc',q:'Which gas do plants absorb during photosynthesis?',opts:['Oxygen','Carbon Dioxide','Nitrogen','Hydrogen'],correct:1,time:20},
+  {type:'fb',q:'The chemical symbol for water is ___.', answer:'H2O', time:15},
+  {type:'ms',q:'Which are mammals? (Select all that apply)',opts:['Dolphin','Eagle','Whale','Snake','Bat'],correct:[0,2,4],time:25}
+];
+// Randomize order for anti-cheat
+let quizOrder = [];
+let msSelected = [];
+
+function initQuiz() {
+  quizOrder = shuffleArray([...Array(QUIZ.length).keys()]);
+  S.qIdx=0;
+  S.qAnswers=Array(QUIZ.length).fill(null);
+  msSelected=[];
+  clearInterval(S.timer);
+  renderQuestion();
+}
+function shuffleArray(arr) {
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+function renderQuestion() {
+  const qData = QUIZ[quizOrder[S.qIdx]];
+  const total = QUIZ.length;
+  document.getElementById('q-prog-txt').textContent=`Question ${S.qIdx+1} of ${total}`;
+  document.getElementById('q-prog-bar').style.width=((S.qIdx+1)/total*100)+'%';
+  msSelected=[];
+  clearInterval(S.timer);
+  S.timerVal=qData.time||15;
+  startTimer(qData);
+  const body=document.getElementById('quiz-body');
+  const letters='ABCDE';
+  let html=`<div class="q-card-play">
+    <div class="q-text">${qData.q}</div>`;
+  if(qData.type==='mc'||qData.type==='tf') {
+    html+=`<div class="q-type-hint">${qData.type==='tf'?'Choose True or False':'Choose the correct answer'}</div><div class="ans-opts">`;
+    // Randomize option order for MC
+    const optOrder = qData.type==='mc' ? shuffleArray([...Array(qData.opts.length).keys()]) : [0,1];
+    optOrder.forEach((oi,di)=>{
+      html+=`<div class="ans-opt" onclick="selectAns(${oi})" data-idx="${oi}"><div class="opt-letter">${letters[di]}</div>${qData.opts[oi]}</div>`;
+    });
+    html+=`</div>`;
+  } else if(qData.type==='ms') {
+    html+=`<div class="q-type-hint">Select ALL that apply</div><div class="ans-opts">`;
+    qData.opts.forEach((o,i)=>{
+      html+=`<div class="ans-opt" onclick="toggleMS(this,${i})" data-idx="${i}"><div class="opt-letter" id="msl-${i}">☐</div>${o}</div>`;
+    });
+    html+=`</div><button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="submitMS()">Submit →</button>`;
+  } else if(qData.type==='fb') {
+    html+=`<div class="q-type-hint">Fill in the blank</div><input class="fill-inp" id="fill-in" placeholder="Type your answer..." autocomplete="off">
+    <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="submitFB()">Submit →</button>`;
+  }
+  html+=`</div>`;
+  body.innerHTML=html;
+}
+function startTimer(qData) {
+  if(!qData.time) { document.getElementById('q-timer').textContent='∞'; return; }
+  S.timerVal=qData.time;
+  document.getElementById('q-timer').textContent=S.timerVal;
+  document.getElementById('q-timer').classList.remove('urgent');
+  S.timer=setInterval(()=>{
+    S.timerVal--;
+    const tb=document.getElementById('q-timer');
+    if(tb) tb.textContent=S.timerVal;
+    if(S.timerVal<=5 && tb) tb.classList.add('urgent');
+    if(S.timerVal<=0) { clearInterval(S.timer); autoSubmit(); }
+  },1000);
+}
+function autoSubmit() {
+  S.qAnswers[quizOrder[S.qIdx]]='timeout';
+  const body=document.getElementById('quiz-body');
+  body.innerHTML+='<div style="text-align:center;padding:12px;color:var(--accent2);font-family:\'Fredoka One\',cursive;font-size:1.1rem;">⏰ Time\'s up!</div>';
+  setTimeout(nextQuestion,1200);
+}
+function selectAns(idx) {
+  const qData=QUIZ[quizOrder[S.qIdx]];
+  if(S.qAnswers[quizOrder[S.qIdx]]!==null) return;
+  clearInterval(S.timer);
+  S.qAnswers[quizOrder[S.qIdx]]=idx;
+  const opts=document.querySelectorAll('.ans-opt');
+  opts.forEach(o=>{
+    const oi=parseInt(o.dataset.idx);
+    if(oi===qData.correct) o.classList.add('correct');
+    else if(oi===idx && idx!==qData.correct) o.classList.add('wrong');
+    o.style.pointerEvents='none';
+  });
+  const fb=document.createElement('div');
+  const ok=idx===qData.correct;
+  fb.innerHTML=`<div class="result-fb ${ok?'fb-ok':'fb-bad'}">${ok?'✅ Correct! 🎉':'❌ Wrong'}</div>`;
+  if(!ok) fb.innerHTML+=`<div class="correct-hint">Correct: ${qData.opts[qData.correct]}</div>`;
+  document.querySelector('.q-card-play').appendChild(fb);
+  playSound(ok);
+  setTimeout(nextQuestion,1600);
+}
+function toggleMS(el,idx) {
+  const i=msSelected.indexOf(idx);
+  if(i>-1){msSelected.splice(i,1);el.classList.remove('sel');document.getElementById('msl-'+idx).textContent='☐';}
+  else{msSelected.push(idx);el.classList.add('sel');document.getElementById('msl-'+idx).textContent='☑';}
+}
+function submitMS() {
+  clearInterval(S.timer);
+  S.qAnswers[quizOrder[S.qIdx]]=[...msSelected];
+  setTimeout(nextQuestion,400);
+}
+function submitFB() {
+  clearInterval(S.timer);
+  const qData=QUIZ[quizOrder[S.qIdx]];
+  const val=(document.getElementById('fill-in')||{}).value||'';
+  S.qAnswers[quizOrder[S.qIdx]]=val.trim();
+  const inp=document.getElementById('fill-in');
+  const ok=val.trim().toLowerCase()===qData.answer.toLowerCase();
+  inp.disabled=true;
+  inp.classList.add(ok?'correct-fill':'wrong-fill');
+  const fb=document.createElement('div');
+  fb.innerHTML=`<div class="result-fb ${ok?'fb-ok':'fb-bad'}">${ok?'✅ Correct!':'❌ Wrong'}</div>`;
+  if(!ok) fb.innerHTML+=`<div class="correct-hint">Correct: ${qData.answer}</div>`;
+  inp.parentElement.appendChild(fb);
+  playSound(ok);
+  setTimeout(nextQuestion,1600);
+}
+function nextQuestion() {
+  clearInterval(S.timer);
+  if(S.qIdx<QUIZ.length-1){S.qIdx++;renderQuestion();}
+  else showResults();
+}
+function confirmLeave() {
+  document.getElementById('leave-overlay').classList.remove('hidden');
+}
+function forceExit() {
+  clearInterval(S.timer);
+  showResults();
+}
+function showResults() {
+  clearInterval(S.timer);
+  let correct=0;
+  const breakdown=QUIZ.map((q,i)=>{
+    const ans=S.qAnswers[i];
+    let ok=false;
+    if(q.type==='mc'||q.type==='tf') ok=(ans===q.correct);
+    else if(q.type==='fb') ok=(String(ans||'').toLowerCase()===q.answer.toLowerCase());
+    else if(q.type==='ms') ok=(JSON.stringify((ans||[]).sort())===JSON.stringify(q.correct.sort()));
+    if(ok) correct++;
+    return{q:q.q,ok};
+  });
+  showScreen('screen-score');
+  const pct=Math.round(correct/QUIZ.length*100);
+  document.getElementById('score-num').textContent=`${correct}/${QUIZ.length}`;
+  document.getElementById('score-pct').textContent=pct>=80?`${pct}% — Excellent! 🌟`:pct>=60?`${pct}% — Good job! 👍`:`${pct}% — Keep practicing! 💪`;
+  document.getElementById('score-pct').style.color=pct>=80?'var(--accent3)':pct>=60?'var(--accent4)':'#ff6b9d';
+  const arc=document.getElementById('score-arc');
+  const circumference=440;
+  setTimeout(()=>{ arc.style.strokeDashoffset=circumference-(circumference*pct/100); },200);
+  document.getElementById('score-arc').style.stroke=pct>=80?'var(--accent3)':pct>=60?'var(--accent4)':'#ff6b9d';
+  document.getElementById('score-breakdown').innerHTML=breakdown.map((b,i)=>`
+    <div class="b-row"><span><span class="${b.ok?'dot-ok':'dot-bad'}"></span>Q${i+1}: ${b.q.substring(0,42)}${b.q.length>42?'...':''}</span>
+    <span style="font-weight:800;color:${b.ok?'var(--accent3)':'#ff6b9d'}">${b.ok?'✅':'❌'}</span></div>`).join('');
+}
+function retryQuiz() { showScreen('screen-quiz-play'); }
+
+// ═══════════════════════════════════════
+// SOUND
+// ═══════════════════════════════════════
+function playSound(ok) {
+  try {
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    if(ok){o.frequency.setValueAtTime(523,ctx.currentTime);o.frequency.setValueAtTime(659,ctx.currentTime+.1);o.frequency.setValueAtTime(784,ctx.currentTime+.2);}
+    else{o.frequency.setValueAtTime(280,ctx.currentTime);o.frequency.setValueAtTime(200,ctx.currentTime+.15);}
+    g.gain.setValueAtTime(.25,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
+    o.start(ctx.currentTime);o.stop(ctx.currentTime+.5);
+  }catch(e){}
+}
+
+// ═══════════════════════════════════════
+// COMIC
+// ═══════════════════════════════════════
+const COMICS = [
+  {bg:'#e8f4f8',sc:'#b8e0f0',char:'🧬',side:'right',speech:"Welcome to the Cell!\nI'm DNA Dan!",cap:'Deep inside a living cell...',nar:'A tiny explorer enters the microscopic world.'},
+  {bg:'#f0f8e8',sc:'#c8e8b8',char:'⚡',side:'left',speech:"I am Mitochondria!\nI make all the energy!",cap:'At the Powerhouse...',nar:'The explorer meets the energy factory of the cell.'},
+  {bg:'#f8f0e8',sc:'#f0d8b8',char:'🔵',side:'right',speech:"I hold the DNA –\nthe instructions for life!",cap:'The Control Center...',nar:'The nucleus guards the genetic blueprint.'},
+  {bg:'#f8e8f0',sc:'#e8b8d8',char:'🏭',side:'left',speech:"We build proteins using\nthe DNA code!",cap:'The Protein Factory...',nar:'Ribosomes work tirelessly to construct proteins.'},
+  {bg:'#e8e8f8',sc:'#c8c8f0',char:'🚚',side:'right',speech:"I deliver packages\naround the cell!",cap:'The Transport Highway...',nar:'Vesicles carry vital cargo throughout the cell.'},
+  {bg:'#e8f8f0',sc:'#b8f0d8',char:'🌟',side:'left',speech:"Amazing! I understand\nthe cell now!",cap:'The End!',nar:'The explorer finishes the journey with new knowledge!'}
+];
+function initComic() {
+  S.comicPg=0;
+  renderComicPage(false);
+  buildDots();
+}
+function renderComicPage(animate) {
+  const pg=COMICS[S.comicPg];
+  const el=document.getElementById('comic-pg-el');
+  el.style.background=pg.bg;
+  const bpos=pg.side==='left'?'left:6%':'right:6%';
+  const bposchar=pg.side==='left'?'left:50%':'left:8%';
+  el.innerHTML=`<div class="page-scene">
+    <div class="scene-top" style="background:${pg.sc};flex:1;min-height:65%;">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.1" viewBox="0 0 400 300"><circle cx="60" cy="60" r="50" fill="#fff"/><circle cx="350" cy="220" r="70" fill="#fff"/><circle cx="200" cy="20" r="30" fill="#fff"/></svg>
+      <div class="speech-bub ${pg.side}" style="${bpos};top:12px;">${pg.speech.replace('\n','<br>')}</div>
+      <div class="comic-char" style="${bposchar};bottom:0;">${pg.char}</div>
+    </div>
+    <div class="scene-btm" style="background:${pg.bg};border-top:3px solid #222;">
+      <div style="font-family:'Baloo 2',cursive;font-size:.88rem;font-weight:800;color:#333;margin-bottom:3px;">${pg.cap}</div>
+      <div style="font-size:.8rem;color:#555;line-height:1.4;">${pg.nar}</div>
+    </div>
+  </div>`;
+  document.getElementById('comic-pg-ind').textContent=`Page ${S.comicPg+1}/${COMICS.length}`;
+  document.getElementById('c-prev').disabled=S.comicPg===0;
+  document.getElementById('c-next').textContent=S.comicPg===COMICS.length-1?'✓ Done':'Next →';
+  buildDots();
+  if(animate){el.classList.add('pg-in');setTimeout(()=>el.classList.remove('pg-in'),450);}
+}
+function buildDots() {
+  document.getElementById('pg-dots').innerHTML=COMICS.map((_,i)=>`<div class="pg-dot ${i===S.comicPg?'active':''}" onclick="goComicPg(${i})"></div>`).join('');
+}
+function goComicPg(pg) {
+  if(S.comicFlip||pg===S.comicPg) return;
+  S.comicFlip=true;
+  const el=document.getElementById('comic-pg-el');
+  el.classList.add('pg-out');
+  setTimeout(()=>{el.classList.remove('pg-out');S.comicPg=pg;renderComicPage(true);S.comicFlip=false;},450);
+}
+function comicPrev(e) {if(e)e.stopPropagation();if(S.comicPg>0) goComicPg(S.comicPg-1);}
+function comicNext() {
+  if(S.comicPg<COMICS.length-1) goComicPg(S.comicPg+1);
+  else goBackFromComic();
+}
+
+// ═══════════════════════════════════════
+// FLOATING EMOJI
+// ═══════════════════════════════════════
+function floatEmoji(em,x,y) {
+  const el=document.createElement('div');
+  el.className='float-emoji';
+  el.textContent=em;
+  el.style.left=(x-20)+'px';
+  el.style.top=(y-20)+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2600);
+}
+
+// ═══════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════
+function openModal(title,html) {
+  document.getElementById('modal-t').textContent=title;
+  document.getElementById('modal-b').innerHTML=html;
+  document.getElementById('modal-ol').classList.remove('hidden');
+}
+function closeModal(e) {
+  if(e&&e.target!==document.getElementById('modal-ol')) return;
+  document.getElementById('modal-ol').classList.add('hidden');
+}
+function comicCreatorHTML() {
+  return `<label class="lbl">Comic Title</label><input class="inp" placeholder="e.g. The Cell Adventure">
+  <label class="lbl">Subject</label><input class="inp" placeholder="e.g. Biology">
+  <label class="lbl">Number of Pages</label><input class="inp" type="number" value="6" min="2" max="20">
+  <label class="lbl">Art Style</label>
+  <select class="inp"><option>Cartoon</option><option>Manga</option><option>Sketch</option><option>Colorful</option></select>
+  <button class="btn btn-primary mt2" onclick="closeModal();toast('Comic created! 📖','ok')">Create Comic</button>`;
+}
+function uploadHTML() {
+  return `<p style="color:var(--text2);margin-bottom:14px;font-size:.88rem;">Upload any file — MENCICOM will auto-generate quiz questions from the content.</p>
+  <div class="upload-zone"><div class="u-icon">📄</div><p>Click to upload PDF, DOCX, PPTX, TXT, Image...</p></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;"><span class="tag">✅ PDF</span><span class="tag">✅ DOCX</span><span class="tag">✅ PPTX</span><span class="tag">✅ TXT</span><span class="tag">✅ Images</span></div>`;
+}
+function createClassHTML() {
+  return `<label class="lbl">Class Name</label><input class="inp" placeholder="e.g. Grade 7 - Science">
+  <label class="lbl">Subject</label><input class="inp" placeholder="e.g. Biology">
+  <label class="lbl">School Year</label><input class="inp" placeholder="2025-2026">
+  <label class="lbl">Section / Group</label><input class="inp" placeholder="e.g. Section A">
+  <button class="btn btn-primary mt2" onclick="closeModal();toast('Class created! 🏫','ok')">Create Class</button>`;
+}
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+function toast(msg, type='info') {
+  const wrap=document.getElementById('toast-wrap');
+  const t=document.createElement('div');
+  t.className=`toast toast-${type}`;
+  const icons={ok:'✅',warn:'⚠️',info:'💡'};
+  t.innerHTML=`<span>${icons[type]||'ℹ️'}</span>${msg}`;
+  wrap.appendChild(t);
+  setTimeout(()=>{t.style.animation='toastIn .3s reverse';setTimeout(()=>t.remove(),300);},2800);
+}
+
+// ═══════════════════════════════════════
+// ANIMATED BG PARTICLES
+// ═══════════════════════════════════════
+(function(){
+  const canvas=document.getElementById('bg-canvas');
+  const ctx=canvas.getContext('2d');
+  const particles=[];
+  const SHAPES=['✦','★','◆','●','▲'];
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  function mkP(){
+    return{x:Math.random()*canvas.width,y:canvas.height+20,vx:(Math.random()-.5)*.4,vy:-(Math.random()*.6+.2),
+      size:Math.random()*10+4,opacity:0,maxOp:Math.random()*.15+.05,
+      color:['#7c5cff','#ff6b9d','#00e5a0','#ffd166','#4ecdc4'][Math.floor(Math.random()*5)],
+      shape:SHAPES[Math.floor(Math.random()*SHAPES.length)],rot:Math.random()*Math.PI*2,rotV:(Math.random()-.5)*.02};
+  }
+  for(let i=0;i<40;i++){const p=mkP();p.y=Math.random()*canvas.height;particles.push(p);}
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.rotV;
+      p.opacity=Math.min(p.maxOp,p.opacity+.003);
+      if(p.y<-20){Object.assign(p,mkP());p.opacity=0;}
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+      ctx.font=`${p.size}px serif`;ctx.fillStyle=p.color;
+      ctx.globalAlpha=p.opacity;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(p.shape,0,0);ctx.restore();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// INIT
+showScreen('screen-landing');
+</script>
+</body>
+</html>
